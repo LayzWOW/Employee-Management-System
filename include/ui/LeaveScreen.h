@@ -1,7 +1,7 @@
 /*****************************************************************
  * Class    : LeaveScreen
  * Module   : Leave and Attendance (UI)
- * Implemented by : <NAME> (<MATRIC NUMBER>)
+ * Implemented by : Daryl Harry Bennet (107952)
  * AI usage : see AI_USAGE.md
  *
  * Talks to LeaveManager and AttendanceManager.  Commands: Submit

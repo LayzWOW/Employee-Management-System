@@ -2,7 +2,7 @@
  * Program  : Employee Management System (EMS) - terminal UI
  * File     : main.cpp (driver)
  * Usage    : ./build/ems [data_directory]    (default: ./data)
- * Implemented by : <NAME> (<MATRIC NUMBER>)
+ * Implemented by : Izza Athirah binti Imam Bux Brohi (108104)
  * AI usage : see AI_USAGE.md
  *****************************************************************/
 #include <iostream>

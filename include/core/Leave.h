@@ -1,7 +1,7 @@
 /*****************************************************************
  * Classes  : LeaveRequest, LeaveManager
  * Module   : Leave and Attendance
- * Implemented by : <NAME> (<MATRIC NUMBER>)
+ * Implemented by : Daryl Harry Bennet (107952)
  * AI usage : see AI_USAGE.md
  *
  * OO notes : LeaveManager is associated with EmployeeManager and,

@@ -1,7 +1,7 @@
 /*****************************************************************
  * Class    : Roster
  * Module   : Shift Scheduling
- * Implemented by : <NAME> (<MATRIC NUMBER>)
+ * Implemented by : Daryl Harry Bennet (107952)
  * AI usage : see AI_USAGE.md
  *
  * OO notes : Association with EmployeeManager (read only).

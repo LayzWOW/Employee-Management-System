@@ -1,7 +1,7 @@
 /*****************************************************************
  * Classes  : User, AuthManager
  * Module   : Login (shared entry point, not owned by any member)
- * Implemented by : <NAME> (<MATRIC NUMBER>)
+ * Implemented by : Daryl Harry Bennet (107952)
  * AI usage : see AI_USAGE.md
  *
  * NOTE     : Passwords are stored in plain text because this is a

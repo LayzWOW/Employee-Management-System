@@ -1,7 +1,7 @@
 /*****************************************************************
  * File     : Util.h
  * Purpose  : Small helpers: strings, dates, times, files, money
- * Implemented by : <NAME> (<MATRIC NUMBER>)
+ * Implemented by : Daryl Harry Bennet (107952)
  * AI usage : see AI_USAGE.md
  *****************************************************************/
 #pragma once

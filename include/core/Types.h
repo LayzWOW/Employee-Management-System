@@ -1,7 +1,7 @@
 /*****************************************************************
  * File     : Types.h
  * Purpose  : Shared enums and enum <-> string helpers
- * Implemented by : <NAME> (<MATRIC NUMBER>)
+ * Implemented by : Daryl Harry Bennet (107952)
  * AI usage : see AI_USAGE.md
  *****************************************************************/
 #pragma once

@@ -1,7 +1,7 @@
 /*****************************************************************
  * Class    : Screen (abstract UI base class)
  * Module   : User Interface
- * Implemented by : <NAME> (<MATRIC NUMBER>)
+ * Implemented by : Daryl Harry Bennet (107952)
  * AI usage : see AI_USAGE.md
  *
  * OO notes : Every UI page is a subclass of Screen and overrides
