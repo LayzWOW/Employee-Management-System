@@ -9,13 +9,13 @@
 
 #include "ui/App.h"
 
-int main(int argc, char** argv) {
-    std::string dataDir = argc > 1 ? argv[1] : "data";
-    try {
-        App app(dataDir);
-        return app.run();
-    } catch (const std::exception& e) {
-        std::cerr << "Fatal error: " << e.what() << "\n";
-        return 1;
-    }
+int main(int argc, char **argv) {
+  std::string dataDir = argc > 1 ? argv[1] : "data";
+  try {
+    App app(dataDir);
+    return app.run();
+  } catch (const std::exception &e) {
+    std::cerr << "Fatal error: " << e.what() << "\n";
+    return 1;
+  }
 }
