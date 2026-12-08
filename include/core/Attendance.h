@@ -19,52 +19,57 @@
 
 class AttendanceRecord {
     public:
-        AttendanceRecord(std::string employeeId, std::string date, std::string clockIn,
-                std::string clockOut = "", bool late = false, double overtimeHours = 0);
+    AttendanceRecord(std::string employeeId, std::string date,
+                     std::string clockIn, std::string clockOut = "",
+                     bool late = false, double overtimeHours = 0);
 
-        const std::string& getEmployeeId() const { return employeeId_; }
-        const std::string& getDate() const { return date_; }
-        const std::string& getClockIn() const { return clockIn_; }
-        const std::string& getClockOut() const { return clockOut_; }
-        bool isLate() const { return late_; }
-        double getOvertimeHours() const { return overtimeHours_; }
-        bool isOpen() const { return clockOut_.empty(); }
-        void close(const std::string& clockOut, double overtimeHours);
-        std::string toCSV() const;
-        std::string describe() const;
+    const std::string &getEmployeeId() const { return employeeId_; }
+    const std::string &getDate() const { return date_; }
+    const std::string &getClockIn() const { return clockIn_; }
+    const std::string &getClockOut() const { return clockOut_; }
+    bool isLate() const { return late_; }
+    double getOvertimeHours() const { return overtimeHours_; }
+    bool isOpen() const { return clockOut_.empty(); }
+    void close(const std::string &clockOut, double overtimeHours);
+    std::string toCSV() const;
+    std::string describe() const;
 
     private:
-        std::string employeeId_;
-        std::string date_;
-        std::string clockIn_;
-        std::string clockOut_;
-        bool late_;
-        double overtimeHours_;
+    std::string employeeId_;
+    std::string date_;
+    std::string clockIn_;
+    std::string clockOut_;
+    bool late_;
+    double overtimeHours_;
 };
 
 class AttendanceManager {
     public:
-        static constexpr int LATE_GRACE_MINUTES = 10;
+    static constexpr int LATE_GRACE_MINUTES = 10;
 
-        AttendanceManager(const EmployeeManager& employees, const Roster& roster, std::string filePath);
+    AttendanceManager(const EmployeeManager &employees, const Roster &roster,
+                      std::string filePath);
 
-        void load();
-        void save() const;
+    void load();
+    void save() const;
 
-        AttendanceRecord& clockIn(const std::string& employeeId, const std::string& date,
-                const std::string& time);
-        AttendanceRecord& clockOut(const std::string& employeeId, const std::string& date,
-                const std::string& time);
+    AttendanceRecord &clockIn(const std::string &employeeId,
+                              const std::string &date, const std::string &time);
+    AttendanceRecord &clockOut(const std::string &employeeId,
+                               const std::string &date,
+                               const std::string &time);
 
-        std::vector<const AttendanceRecord*> getRecordsFor(const std::string& employeeId) const;
-        double getTotalOvertime(const std::string& employeeId) const;
-        size_t count() const { return records_.size(); }
+    std::vector<const AttendanceRecord *>
+    getRecordsFor(const std::string &employeeId) const;
+    double getTotalOvertime(const std::string &employeeId) const;
+    size_t count() const { return records_.size(); }
 
     private:
-        AttendanceRecord* findRecord(const std::string& employeeId, const std::string& date);
+    AttendanceRecord *findRecord(const std::string &employeeId,
+                                 const std::string &date);
 
-        const EmployeeManager& employees_;
-        const Roster& roster_;
-        std::string filePath_;
-        std::vector<AttendanceRecord> records_;
+    const EmployeeManager &employees_;
+    const Roster &roster_;
+    std::string filePath_;
+    std::vector<AttendanceRecord> records_;
 };
