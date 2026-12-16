@@ -1,9 +1,5 @@
 # AI usage log (required by the rubric: prompts, what was used, what was modified, why)
 
-Copy this table to the report cover page and keep it up to date.
-The "Justification and evidence" column must be written by YOU (what you checked and why you
-kept or changed the output). Evidence examples: output of `./build/ems_tests`, screenshots,
-a diff of your edits.
 
 | # | Prompt (what you asked the AI) | AI output used | What you modified | Justification and evidence |
 |---|--------------------------------|----------------|-------------------|----------------------------|
