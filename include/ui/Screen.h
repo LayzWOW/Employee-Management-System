@@ -32,8 +32,11 @@ class Screen {
   ftxui::Element messageElement() const;
   bool requireManager();  // sets an error message and returns false when not allowed
 
+  enum class BtnVariant { Normal, Primary, Danger, Compact };
+
   static ftxui::Element field(const std::string& label, const ftxui::Component& input);
   static std::string padRight(const std::string& s, size_t width);
+  static ftxui::ButtonOption btnOption(BtnVariant variant = BtnVariant::Normal);
 
   App& app_;
 

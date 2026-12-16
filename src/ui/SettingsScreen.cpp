@@ -22,8 +22,8 @@ Component SettingsScreen::build() {
   auto themeRadio = Radiobox(&SettingsManager::themeNames(), &selectedTheme_);
   auto hintsCheck = Checkbox("Show keyboard hints", &showHints_);
 
-  auto applyBtn = Button("Save & Apply", [this] { saveSettings(); }, ButtonOption::Ascii());
-  auto backBtn = Button("Back", [this] { app_.navigate(Page::Menu); }, ButtonOption::Ascii());
+  auto applyBtn = Button("Save & Apply", [this] { saveSettings(); }, btnOption(BtnVariant::Primary));
+  auto backBtn = Button("Back", [this] { app_.navigate(Page::Menu); }, btnOption());
 
   auto layout = Container::Vertical({
       themeRadio,

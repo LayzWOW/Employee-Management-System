@@ -31,6 +31,7 @@ App::App(const std::string &dataDir)
     leave_.load();
     attendance_.load();
     settings_.load();
+    audit_.load();
 
     // Order must match enum class Page
     screens_.push_back(std::make_unique<LoginScreen>(*this));
@@ -52,13 +53,51 @@ int App::run() {
     auto root = ftxui::Container::Tab(pages, &page_);
     auto themed = ftxui::Renderer(root, [this, root] {
         const auto &pal = settings_.palette();
-        auto doc = root->Render();
+        auto footer = ftxui::hbox({
+            ftxui::text(" Esc: Menu ") | ftxui::dim,
+            ftxui::text("|") | ftxui::dim,
+            ftxui::text(" Tab: Next Field ") | ftxui::dim,
+            ftxui::text("|") | ftxui::dim,
+            ftxui::text(" Enter: Activate ") | ftxui::dim,
+            ftxui::text("|") | ftxui::dim,
+            ftxui::text(" ?: Help ") | ftxui::dim,
+        });
+        auto doc = ftxui::vbox({
+            root->Render() | ftxui::flex,
+            ftxui::separator(),
+            footer,
+        });
+        if (showHelp_) {
+            auto helpBox = ftxui::vbox({
+                ftxui::text("Keyboard Shortcuts & Help") | ftxui::bold | ftxui::center,
+                ftxui::separator(),
+                ftxui::text("  Esc        : Return to Main Menu (or close modal)"),
+                ftxui::text("  Tab / S-Tab: Move between inputs & buttons"),
+                ftxui::text("  Arrow Keys : Navigate lists & menus"),
+                ftxui::text("  Enter      : Activate focused button / submit"),
+                ftxui::text("  ? or F1    : Toggle this help overlay"),
+                ftxui::separator(),
+                ftxui::text("Press Esc, ?, or F1 to close") | ftxui::dim | ftxui::center,
+            }) | ftxui::border | ftxui::bgcolor(ftxui::Color::Black) | ftxui::color(ftxui::Color::White);
+            doc = ftxui::dbox({doc, ftxui::center(helpBox)});
+        }
         if (pal.hasCustomBg) {
             doc = doc | ftxui::bgcolor(pal.bg) | ftxui::color(pal.fg);
         }
         return doc;
     });
     themed |= ftxui::CatchEvent([this](ftxui::Event e) {
+        if (e == ftxui::Event::F1 || e == ftxui::Event::Character('?')) {
+            showHelp_ = !showHelp_;
+            return true;
+        }
+        if (showHelp_) {
+            if (e == ftxui::Event::Escape) {
+                showHelp_ = false;
+                return true;
+            }
+            return true;
+        }
         if (e == ftxui::Event::Escape && page_ > static_cast<int>(Page::Menu)) {
             navigate(Page::Menu);
             return true;

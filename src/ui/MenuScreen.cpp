@@ -12,7 +12,7 @@ void MenuScreen::onEnter() {
         entries_ = {"Employee Management", "Shift Scheduling", "Reports", "Leave & Attendance",
                     "Performance & Audit"};
     } else {
-        entries_ = {"Leave & Attendance"};
+        entries_ = {"Leave & Attendance", "Performance & Audit"};
     }
     entries_.push_back("Settings");
     entries_.push_back("Logout");

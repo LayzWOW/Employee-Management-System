@@ -25,4 +25,6 @@ class ReportScreen : public Screen {
   void onExport();
 
   std::vector<std::string> lines_;
+  std::string exportDir_;
+  std::string exportPrefix_ = "report";
 };

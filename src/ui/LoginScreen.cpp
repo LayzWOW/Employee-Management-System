@@ -14,11 +14,25 @@ void LoginScreen::onEnter() {
 }
 
 void LoginScreen::doLogin() {
+    int remaining = 0;
+    if (app_.auth().isLockedOut(username_, &remaining)) {
+        password_.clear();
+        setMessage("Account locked. Try again in " + std::to_string(remaining) + "s.", false);
+        return;
+    }
     if (app_.auth().login(username_, password_)) {
+        app_.audit().log(username_, "LOGIN", username_, "", "success");
+        app_.audit().save();
         app_.navigate(Page::Menu);
     } else {
         password_.clear();
-        setMessage("Wrong username or password.", false);
+        app_.audit().log(username_.empty() ? "unknown" : username_, "LOGIN_FAILED", username_, "", "failed");
+        app_.audit().save();
+        if (app_.auth().isLockedOut(username_, &remaining)) {
+            setMessage("Too many failed attempts. Locked for " + std::to_string(remaining) + "s.", false);
+        } else {
+            setMessage("Wrong username or password.", false);
+        }
     }
 }
 
@@ -34,6 +48,8 @@ void LoginScreen::doRegister() {
 
     std::string err;
     if (app_.auth().registerUser(username_, password_, role, "", &err)) {
+        app_.audit().log(username_, "REGISTER", username_, "", Types::toString(role));
+        app_.audit().save();
         password_.clear();
         confirmPassword_.clear();
         mode_ = 0;
@@ -72,10 +88,10 @@ Component LoginScreen::build() {
     auto confirmIn = Input(&confirmPassword_, "confirm password", passOpt);
     auto roleRadio = Radiobox(&roleNames_, &roleIdx_);
 
-    auto loginBtn = Button("Login", [this] { doLogin(); }, ButtonOption::Ascii());
-    auto loginQuitBtn = Button("Quit", [this] { app_.quit(); }, ButtonOption::Ascii());
-    auto regBtn = Button("Register", [this] { doRegister(); }, ButtonOption::Ascii());
-    auto regQuitBtn = Button("Quit", [this] { app_.quit(); }, ButtonOption::Ascii());
+    auto loginBtn = Button("Login", [this] { doLogin(); }, btnOption(BtnVariant::Primary));
+    auto loginQuitBtn = Button("Quit", [this] { app_.quit(); }, btnOption(BtnVariant::Danger));
+    auto regBtn = Button("Register", [this] { doRegister(); }, btnOption(BtnVariant::Primary));
+    auto regQuitBtn = Button("Quit", [this] { app_.quit(); }, btnOption(BtnVariant::Danger));
 
     userIn |= CatchEvent([passIn](Event e) {
         if (e == Event::Return) {

@@ -60,4 +60,5 @@ class App {
   ftxui::ScreenInteractive screen_;
   std::vector<std::unique_ptr<Screen>> screens_;
   int page_ = 0;
+  bool showHelp_ = false;
 };

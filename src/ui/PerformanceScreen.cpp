@@ -11,6 +11,7 @@ void PerformanceScreen::onEnter() {
 }
 
 void PerformanceScreen::doLogIncident() {
+  if (!requireManager()) return;
   try {
     WarningLevel lvl = static_cast<WarningLevel>(incLevel_);
     auto& inc = app_.performance().logIncident(incEmpId_, incDate_, incDesc_, lvl);
@@ -25,6 +26,7 @@ void PerformanceScreen::doLogIncident() {
 }
 
 void PerformanceScreen::doSubmitReview() {
+  if (!requireManager()) return;
   try {
     double score = 0.0;
     if (!Util::parseDouble(revScore_, score)) throw std::invalid_argument("Invalid score");
@@ -52,20 +54,20 @@ Component PerformanceScreen::build() {
   auto incDateIn = Input(&incDate_, "YYYY-MM-DD", noUnderlineOpt);
   auto incDescIn = Input(&incDesc_, "Description", noUnderlineOpt);
   auto incLvlRadio = Radiobox(&levelNames_, &incLevel_);
-  auto incBtn = Button("Log Incident", [this] { doLogIncident(); });
+  auto incBtn = Button("Log Incident", [this] { doLogIncident(); }, btnOption(BtnVariant::Primary));
   auto incForm = Container::Vertical({incEmpIn, incDateIn, incDescIn, incLvlRadio, incBtn});
 
   auto revEmpIn = Input(&revEmpId_, "EMP-10001", noUnderlineOpt);
   auto revCycleIn = Input(&revCycle_, "2026-Annual", noUnderlineOpt);
   auto revScoreIn = Input(&revScore_, "0-100", noUnderlineOpt);
   auto revCommIn = Input(&revComments_, "Comments", noUnderlineOpt);
-  auto revBtn = Button("Submit Review", [this] { doSubmitReview(); });
+  auto revBtn = Button("Submit Review", [this] { doSubmitReview(); }, btnOption(BtnVariant::Primary));
   auto revForm = Container::Vertical({revEmpIn, revCycleIn, revScoreIn, revCommIn, revBtn});
 
   auto auditView = Renderer([] { return text("Recent Audit Entries:"); });
 
   auto tabBody = Container::Tab({incForm, revForm, auditView}, &tab_);
-  auto backBtn = Button("Back (Esc)", [this] { app_.navigate(Page::Menu); });
+  auto backBtn = Button("Back (Esc)", [this] { app_.navigate(Page::Menu); }, btnOption());
   auto root = Container::Vertical({tabs, tabBody, backBtn});
 
   return Renderer(root, [=] {

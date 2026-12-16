@@ -25,6 +25,7 @@ std::string today();
 std::string nowTime();
 
 std::vector<std::string> readLines(const std::string& path);
-void writeLines(const std::string& path, const std::vector<std::string>& lines);
+bool writeLines(const std::string& path, const std::vector<std::string>& lines);
+bool atomicWrite(const std::string& path, const std::string& content);
 bool fileExists(const std::string& path);
 }  // namespace Util

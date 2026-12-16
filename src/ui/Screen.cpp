@@ -37,3 +37,28 @@ ftxui::Element Screen::field(const std::string& label, const ftxui::Component& i
 std::string Screen::padRight(const std::string& s, size_t width) {
     return s.size() >= width ? s.substr(0, width) : s + std::string(width - s.size(), ' ');
 }
+
+ftxui::ButtonOption Screen::btnOption(BtnVariant variant) {
+  ftxui::ButtonOption opt;
+  opt.transform = [variant](const ftxui::EntryState& s) {
+    auto label = ftxui::text(" " + s.label + " ");
+    if (variant == BtnVariant::Compact) {
+      if (s.focused || s.active) {
+        return label | ftxui::bold | ftxui::bgcolor(ftxui::Color::White) |
+               ftxui::color(ftxui::Color::Black);
+      }
+      return label | ftxui::dim;
+    }
+
+    ftxui::Color accent = ftxui::Color::White;
+    if (variant == BtnVariant::Primary) accent = ftxui::Color::Cyan;
+    else if (variant == BtnVariant::Danger) accent = ftxui::Color::Red;
+
+    auto pill = label | ftxui::center | ftxui::size(ftxui::WIDTH, ftxui::GREATER_THAN, 14);
+    if (s.focused || s.active) {
+      return pill | ftxui::bold | ftxui::bgcolor(accent) | ftxui::color(ftxui::Color::Black);
+    }
+    return pill | ftxui::bgcolor(ftxui::Color::GrayDark) | ftxui::color(accent);
+  };
+  return opt;
+}

@@ -42,6 +42,7 @@ class Roster {
 
   void swapShift(const std::string& employeeId, const std::string& date, ShiftType newShift);
   void removeAssignment(const std::string& employeeId, const std::string& date);
+  int removeFutureAssignmentsForEmployee(const std::string& employeeId, const std::string& fromDate);
 
   void markUnavailable(const std::string& employeeId, const std::string& date);
   bool isUnavailable(const std::string& employeeId, const std::string& date) const;

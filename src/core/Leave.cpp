@@ -142,3 +142,15 @@ std::vector<const LeaveRequest*> LeaveManager::getRequestsFor(const std::string&
     if (r.getEmployeeId() == employeeId) out.push_back(&r);
   return out;
 }
+
+int LeaveManager::cancelPendingForEmployee(const std::string& employeeId) {
+  int cancelled = 0;
+  for (auto& r : requests_) {
+    if (r.getEmployeeId() == employeeId && r.getStatus() == LeaveStatus::Pending) {
+      r.setStatus(LeaveStatus::Rejected);
+      ++cancelled;
+    }
+  }
+  if (cancelled > 0) save();
+  return cancelled;
+}

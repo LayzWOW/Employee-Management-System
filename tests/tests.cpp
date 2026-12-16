@@ -284,6 +284,40 @@ int main() {
           audit.getEntries().size() == 1 &&
               Util::fileExists(dir + "/audit.csv"));
 
+    // TC-57: Salted SHA-256 hashing, password policy, and lockout
+    AuthManager secAuth(dir + "/sec_users.json");
+    secAuth.seedDefaults();
+    std::string regErr;
+    bool weakRejected = !secAuth.registerUser("bob", "short", UserRole::Staff, "", &regErr);
+    bool strongOk = secAuth.registerUser("bob", "SecurePass1", UserRole::Staff, "", &regErr);
+    bool hashStored = secAuth.describeUsers().back().find("sha256$") != std::string::npos;
+    for (int i = 0; i < 5; ++i) secAuth.login("bob", "WrongPass1");
+    int lockSecs = 0;
+    bool lockedOut = secAuth.isLockedOut("bob", &lockSecs) && lockSecs > 0;
+    check("TC-57", "Auth hashing, password policy, and lockout",
+          weakRejected && strongOk && hashStored && lockedOut);
+
+    // TC-58: AuditLogger::load() across sessions & atomic .bak backup
+    audit.log("admin", "CREATE", "C-2", "", "new");
+    audit.save();
+    AuditLogger audit2(dir + "/audit.csv");
+    audit2.load();
+    check("TC-58", "AuditLogger load() & atomic .bak backup",
+          audit2.getEntries().size() == 2 &&
+              Util::fileExists(dir + "/audit.csv.bak"));
+
+    // TC-59: Cascading cleanup on termination
+    EmployeeManager termEmpMgr(dir + "/term_emp.csv");
+    auto& termCook = termEmpMgr.addEmployee("Gordon", "Ramsay", 3500, EmployeeRole::Cook, ShiftType::Morning, "2027-01-01");
+    LeaveManager termLeave(termEmpMgr, dir + "/term_leave.csv");
+    termLeave.submitRequest(termCook.getId(), LeaveType::Annual, "2026-12-20", "2026-12-21");
+    Roster termRoster(termEmpMgr, dir + "/term_roster.csv");
+    termRoster.assignShift(termCook.getId(), "2026-12-25", ShiftType::Morning);
+    int cancelledLeaves = termLeave.cancelPendingForEmployee(termCook.getId());
+    int removedShifts = termRoster.removeFutureAssignmentsForEmployee(termCook.getId(), "2026-12-20");
+    check("TC-59", "Cascading cleanup cancels pending leaves and future shifts",
+          cancelledLeaves == 1 && removedShifts == 1);
+
     std::cout << "\nResult: " << g_pass << " passed, " << g_fail << " failed\n";
     std::filesystem::remove_all(dir);
     return g_fail == 0 ? 0 : 1;

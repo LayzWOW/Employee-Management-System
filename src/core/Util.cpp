@@ -154,11 +154,29 @@ std::vector<std::string> readLines(const std::string& path) {
   return lines;
 }
 
-void writeLines(const std::string& path, const std::vector<std::string>& lines) {
+bool atomicWrite(const std::string& path, const std::string& content) {
+  std::error_code ec;
   std::filesystem::path p(path);
-  if (p.has_parent_path()) std::filesystem::create_directories(p.parent_path());
-  std::ofstream out(path);
-  for (const auto& l : lines) out << l << "\n";
+  if (p.has_parent_path()) std::filesystem::create_directories(p.parent_path(), ec);
+  std::filesystem::path tmp = path + ".tmp";
+  {
+    std::ofstream out(tmp, std::ios::binary | std::ios::trunc);
+    if (!out.is_open()) return false;
+    out.write(content.data(), static_cast<std::streamsize>(content.size()));
+    out.flush();
+    if (!out.good()) return false;
+  }
+  if (std::filesystem::exists(p, ec)) {
+    std::filesystem::copy_file(p, path + ".bak", std::filesystem::copy_options::overwrite_existing, ec);
+  }
+  std::filesystem::rename(tmp, p, ec);
+  return !ec;
+}
+
+bool writeLines(const std::string& path, const std::vector<std::string>& lines) {
+  std::ostringstream os;
+  for (const auto& l : lines) os << l << "\n";
+  return atomicWrite(path, os.str());
 }
 
 bool fileExists(const std::string& path) { return std::filesystem::exists(path); }

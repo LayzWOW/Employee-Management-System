@@ -110,13 +110,13 @@ Component LeaveScreen::build() {
     auto timeIn = Input(&clockTime_, "HH:MM (blank = now)", noUnderlineOpt);
     auto typeToggle = Menu(&typeNames_, &typeSel_, toggleOpt);
 
-    auto submitBtn = Button("Submit Leave", [this] { onSubmit(); }, ButtonOption::Ascii());
-    auto approveBtn = Button("Approve", [this] { onApprove(); }, ButtonOption::Ascii());
-    auto rejectBtn = Button("Reject", [this] { onReject(); }, ButtonOption::Ascii());
-    auto inBtn = Button("Clock In", [this] { onClockIn(); }, ButtonOption::Ascii());
-    auto outBtn = Button("Clock Out", [this] { onClockOut(); }, ButtonOption::Ascii());
-    auto recBtn = Button("My Records", [this] { onRecords(); }, ButtonOption::Ascii());
-    auto backBtn = Button("Back", [this] { app_.navigate(Page::Menu); }, ButtonOption::Ascii());
+    auto submitBtn = Button("Submit Leave", [this] { onSubmit(); }, btnOption(BtnVariant::Primary));
+    auto approveBtn = Button("Approve", [this] { onApprove(); }, btnOption(BtnVariant::Primary));
+    auto rejectBtn = Button("Reject", [this] { onReject(); }, btnOption(BtnVariant::Danger));
+    auto inBtn = Button("Clock In", [this] { onClockIn(); }, btnOption());
+    auto outBtn = Button("Clock Out", [this] { onClockOut(); }, btnOption());
+    auto recBtn = Button("My Records", [this] { onRecords(); }, btnOption());
+    auto backBtn = Button("Back", [this] { app_.navigate(Page::Menu); }, btnOption());
 
     auto shiftDateBy = [](std::string& target, int delta) {
         std::string base = Util::isValidDate(target) ? target : Util::today();

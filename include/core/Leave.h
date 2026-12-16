@@ -55,6 +55,7 @@ class LeaveManager {
                               const std::string& startDate, const std::string& endDate);
   void approveRequest(const std::string& requestId, Roster& roster);
   void rejectRequest(const std::string& requestId);
+  int cancelPendingForEmployee(const std::string& employeeId);
 
   int getAnnualBalance(const std::string& employeeId) const;
   const LeaveRequest* findRequest(const std::string& requestId) const;

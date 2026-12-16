@@ -140,3 +140,18 @@ std::vector<std::string> Roster::describeDay(const std::string& date) const {
   }
   return lines;
 }
+
+int Roster::removeFutureAssignmentsForEmployee(const std::string& employeeId,
+                                               const std::string& fromDate) {
+  int removed = 0;
+  for (auto it = assignments_.begin(); it != assignments_.end();) {
+    if (it->employeeId == employeeId && it->date >= fromDate) {
+      it = assignments_.erase(it);
+      ++removed;
+    } else {
+      ++it;
+    }
+  }
+  if (removed > 0) save();
+  return removed;
+}

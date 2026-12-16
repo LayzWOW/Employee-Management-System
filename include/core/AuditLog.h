@@ -24,6 +24,7 @@ class AuditLogger {
              const std::string &newValue);
 
     const std::vector<AuditEntry> &getEntries() const { return entries_; }
+    void load();
     void save() const;
 
     private:
