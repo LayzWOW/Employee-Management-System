@@ -9,7 +9,8 @@ enum class Theme {
   Gruvbox,
   Dracula,
   Nord,
-  SolarizedDark
+  SolarizedDark,
+  OpenCodeBlack
 };
 
 struct ThemePalette {

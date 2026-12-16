@@ -123,12 +123,23 @@ const ThemePalette& SettingsManager::paletteFor(Theme theme) {
       ftxui::Color::RGB(220, 50, 47),     // #dc322f
       true,
   };
+  static const ThemePalette kOpenCodeBlack = {
+      "OpenCode Black",
+      ftxui::Color::RGB(10, 10, 10),      // #0a0a0a
+      ftxui::Color::RGB(238, 238, 238),   // #eeeeee
+      ftxui::Color::RGB(250, 178, 131),   // #fab283
+      ftxui::Color::RGB(128, 128, 128),   // #808080
+      ftxui::Color::RGB(127, 216, 143),   // #7fd88f
+      ftxui::Color::RGB(224, 108, 117),   // #e06c75
+      true,
+  };
 
   switch (theme) {
     case Theme::Gruvbox: return kGruvbox;
     case Theme::Dracula: return kDracula;
     case Theme::Nord: return kNord;
     case Theme::SolarizedDark: return kSolarized;
+    case Theme::OpenCodeBlack: return kOpenCodeBlack;
     case Theme::Default:
     default: return kDefault;
   }
@@ -136,7 +147,7 @@ const ThemePalette& SettingsManager::paletteFor(Theme theme) {
 
 const std::vector<std::string>& SettingsManager::themeNames() {
   static const std::vector<std::string> names = {
-      "Default", "Gruvbox", "Dracula", "Nord", "Solarized Dark"
+      "Default", "Gruvbox", "Dracula", "Nord", "Solarized Dark", "OpenCode Black"
   };
   return names;
 }
@@ -150,5 +161,6 @@ Theme SettingsManager::parseTheme(const std::string& name) {
   if (name == "Dracula") return Theme::Dracula;
   if (name == "Nord") return Theme::Nord;
   if (name == "Solarized Dark") return Theme::SolarizedDark;
+  if (name == "OpenCode Black") return Theme::OpenCodeBlack;
   return Theme::Default;
 }

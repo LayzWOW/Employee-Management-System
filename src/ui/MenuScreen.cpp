@@ -33,6 +33,12 @@ void MenuScreen::select() {
 Component MenuScreen::build() {
     MenuOption opt;
     opt.on_enter = [this] { select(); };
+    opt.entries_option.transform = [](const EntryState& state) {
+        auto prefix = text(state.focused ? "> " : "  ") | color(Color::Cyan);
+        auto lbl = text(state.label);
+        if (state.focused) return hbox({prefix, lbl | bold | color(Color::Cyan)});
+        return hbox({prefix, lbl});
+    };
     auto menu = Menu(&entries_, &selected_, opt);
     auto clickableMenu = CatchEvent(menu, [this, menu](Event e) {
         if (e.is_mouse() && e.mouse().button == Mouse::Left &&
