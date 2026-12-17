@@ -102,8 +102,18 @@ Component EmployeeScreen::build() {
     auto lastIn = Input(&last_, "last name", noUnderlineOpt);
     auto salaryIn = Input(&salary_, "e.g. 2500", noUnderlineOpt);
     auto detailIn = Input(&detail_, "cert expiry / team / workstation / toolset", noUnderlineOpt);
-    auto roleToggle = Toggle(&roleNames_, &roleSel_);
-    auto shiftToggle = Toggle(&shiftNames_, &shiftSel_);
+    auto toggleOpt = MenuOption::Toggle();
+    toggleOpt.entries_option.transform = [](EntryState state) {
+        Element e = text(state.label);
+        if (state.active) {
+            e |= bold;
+        } else {
+            e |= dim;
+        }
+        return e;
+    };
+    auto roleToggle = Menu(&roleNames_, &roleSel_, toggleOpt);
+    auto shiftToggle = Menu(&shiftNames_, &shiftSel_, toggleOpt);
 
     auto prevBtn = Button("Prev", [this] { if (pageIndex_ > 0) --pageIndex_; }, btnOption(BtnVariant::Compact));
     auto nextBtn = Button("Next", [this] { ++pageIndex_; }, btnOption(BtnVariant::Compact));
