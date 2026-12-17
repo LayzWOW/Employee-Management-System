@@ -1,3 +1,9 @@
+/*****************************************************************
+ * Program  : Employee Management System (EMS) - terminal UI
+ * File     : LoginScreen.cpp
+ * Implemented by : Izza Athirah binti Imam Bux Brohi (108104)
+ * AI usage : see AI_USAGE.md
+ *****************************************************************/
 #include "ui/LoginScreen.h"
 
 #include "ui/App.h"

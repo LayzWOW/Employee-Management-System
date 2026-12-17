@@ -1,3 +1,9 @@
+/*****************************************************************
+ * Program  : Employee Management System (EMS) - terminal UI
+ * File     : MenuScreen.cpp
+ * Implemented by : Izza Athirah binti Imam Bux Brohi (108104)
+ * AI usage : see AI_USAGE.md
+ *****************************************************************/
 #include "ui/MenuScreen.h"
 
 #include "ui/App.h"
