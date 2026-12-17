@@ -44,6 +44,8 @@ class Roster;
 
 class Employee {
     public:
+        Employee() = default;
+        Employee(std::string id, std::string firstName, std::string lastName, double salary);
         Employee(std::string id, std::string firstName, std::string lastName, double salary,
                 ShiftType defaultShift, std::string detail = "",
                 EmployeeStatus status = EmployeeStatus::Active);
@@ -82,7 +84,12 @@ class Employee {
         virtual std::string getDetailLabel() const = 0;
         virtual double getAllowance() const = 0;
         virtual double calculatePay() const;            // OVERLOAD 1 (virtual, Manager overrides)
+        virtual void performDuties() const = 0;
         virtual std::string displayProfile() const;     // subclasses extend it
+
+        void updateProfile(const std::string& firstName, const std::string& lastName);
+        void updateProfile(double salary);
+        void updateStatus(const std::string& status, const std::string& reason = "");
 
         // OVERLOAD 2: pay including overtime hours (rate x1.5)
         double calculatePay(double overtimeHours) const;
@@ -116,9 +123,11 @@ class Cook : public Employee {
     public:
         using Employee::Employee;
         using Employee::calculatePay;
+        Cook(std::string id, std::string fName, std::string lName, double salary, std::string certNo);
         EmployeeRole getRole() const override { return EmployeeRole::Cook; }
         std::string getDetailLabel() const override { return "Food handling cert expiry"; }
         double getAllowance() const override { return 100.0; }  // meal allowance
+        void performDuties() const override {}
         std::string displayProfile() const override;
 
         bool checkCertExpiry(const std::string& currentDate) const;
@@ -139,10 +148,12 @@ class Manager : public Employee {
     public:
         using Employee::Employee;
         using Employee::calculatePay;
+        Manager(std::string id, std::string fName, std::string lName, double salary, std::string dept);
         EmployeeRole getRole() const override { return EmployeeRole::Manager; }
         std::string getDetailLabel() const override { return "Supervised group"; }
         double getAllowance() const override { return managementAllowance_; }  // supervisory allowance
         double calculatePay() const override;                   // adds 10% performance bonus
+        void performDuties() const override {}
         std::string displayProfile() const override;
 
         void approveLeave(LeaveRequest* leave, bool isApproved) const;
@@ -166,9 +177,11 @@ class Attendant : public Employee {
     public:
         using Employee::Employee;
         using Employee::calculatePay;
+        Attendant(std::string id, std::string fName, std::string lName, double salary, std::string area);
         EmployeeRole getRole() const override { return EmployeeRole::Attendant; }
         std::string getDetailLabel() const override { return "Workstation area"; }
         double getAllowance() const override { return 50.0; }  // uniform allowance
+        void performDuties() const override {}
         std::string displayProfile() const override;
 
         void updateWorkStation(const std::string& area);
@@ -189,13 +202,16 @@ class Mechanic : public Employee {
     public:
         using Employee::Employee;
         using Employee::calculatePay;
+        Mechanic(std::string id, std::string fName, std::string lName, double salary, std::string toolID);
         EmployeeRole getRole() const override { return EmployeeRole::Mechanic; }
         std::string getDetailLabel() const override { return "Toolset"; }
         double getAllowance() const override { return 150.0; }  // tool allowance
+        void performDuties() const override {}
         std::string displayProfile() const override;
 
         void assignToolSet(const std::string& toolID);
         void logOvertime(double hours);
+        void logOvertime(double hours, const std::string& reason);
         const std::string& getToolSetID() const { return toolSetID_; }
         const std::string& getCertLevel() const { return certLevel_; }
         double getOvertimeRate() const { return overtimeRate_; }

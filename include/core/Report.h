@@ -51,3 +51,25 @@ class StaffingReport : public Report {
   int getHeadcountByShift(ShiftType shift) const;
   int getMatrixCount(EmployeeRole role, ShiftType shift) const;
 };
+
+class ReportGenerator {
+ public:
+  ReportGenerator(std::string repID, std::string type);
+
+  std::string generateAccountingReport(const std::vector<Employee*>& employees) const;
+  std::string generateAccountingReport(const std::vector<Employee*>& employees,
+                                       const std::string& shiftFilter) const;
+  std::string generateStaffingReport(const std::vector<Employee*>& employees) const;
+  void exportReport(const std::string& format);
+
+  const std::string& getReportID() const { return reportID_; }
+  const std::string& getReportType() const { return reportType_; }
+  const std::string& getGeneratedDate() const { return generatedDate_; }
+  const std::string& getExportFormat() const { return exportFormat_; }
+
+ private:
+  std::string reportID_;
+  std::string reportType_;
+  std::string generatedDate_;
+  std::string exportFormat_;
+};

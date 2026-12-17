@@ -18,6 +18,7 @@
 
 class LeaveRequest {
  public:
+  LeaveRequest(std::string id, std::string type, std::string start, std::string end);
   LeaveRequest(std::string id, std::string employeeId, LeaveType type, std::string startDate,
                std::string endDate, LeaveStatus status = LeaveStatus::Pending);
 
@@ -29,6 +30,10 @@ class LeaveRequest {
   LeaveStatus getStatus() const { return status_; }
   void setStatus(LeaveStatus s) { status_ = s; }
   int getDays() const;  // inclusive
+  bool submitRequest();
+  void updateApprovalStatus(const std::string& status);
+  int deductLeaveBalance(int currentBal) const;
+  int calculateLeaveDays() const { return getDays(); }
   bool overlaps(const std::string& start, const std::string& end) const;
   std::string toCSV() const;
   std::string describe() const;

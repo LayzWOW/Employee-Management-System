@@ -107,3 +107,23 @@ double AttendanceManager::getTotalOvertime(const std::string& employeeId) const 
         if (r.getEmployeeId() == employeeId) total += r.getOvertimeHours();
     return total;
 }
+
+
+// ---------------- UML Alignment Additions ----------------
+AttendanceRecord::AttendanceRecord(std::string recID, std::string clockIn)
+    : employeeId_(std::move(recID)),
+      clockIn_(std::move(clockIn)),
+      late_(false),
+      overtimeHours_(0.0) {}
+
+void AttendanceRecord::recordClockIn(const std::string &time) { clockIn_ = time; }
+
+void AttendanceRecord::recordClockOut(const std::string &time) { clockOut_ = time; }
+
+std::string AttendanceRecord::punctuality(const std::string &standardStart) const {
+  return (clockIn_ > standardStart) ? "Late" : "On Time";
+}
+
+double AttendanceRecord::calculateOvertime(double standardHours) const {
+  return overtimeHours_ > 0.0 ? overtimeHours_ : (standardHours > 8.0 ? standardHours - 8.0 : 0.0);
+}

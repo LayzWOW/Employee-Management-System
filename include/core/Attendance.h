@@ -19,6 +19,7 @@
 
 class AttendanceRecord {
     public:
+    AttendanceRecord(std::string recID, std::string clockIn);
     AttendanceRecord(std::string employeeId, std::string date,
                      std::string clockIn, std::string clockOut = "",
                      bool late = false, double overtimeHours = 0);
@@ -31,6 +32,10 @@ class AttendanceRecord {
     double getOvertimeHours() const { return overtimeHours_; }
     bool isOpen() const { return clockOut_.empty(); }
     void close(const std::string &clockOut, double overtimeHours);
+    void recordClockIn(const std::string &time);
+    void recordClockOut(const std::string &time);
+    std::string punctuality(const std::string &standardStart) const;
+    double calculateOvertime(double standardHours) const;
     std::string toCSV() const;
     std::string describe() const;
 

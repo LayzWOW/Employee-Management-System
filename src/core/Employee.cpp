@@ -154,3 +154,47 @@ std::unique_ptr<Employee> Employee::fromCSV(const std::string& line) {
     return create(Types::parseEmployeeRole(f[1]), f[0], f[2], f[3], salary,
             Types::parseShift(f[5]), detail, Types::parseStatus(f[6]));
 }
+
+
+// ---------------- UML Alignment Additions ----------------
+Employee::Employee(std::string id, std::string firstName, std::string lastName, double salary)
+    : id_(std::move(id)),
+      firstName_(std::move(firstName)),
+      lastName_(std::move(lastName)),
+      salary_(salary),
+      defaultShift_(ShiftType::Morning),
+      status_(EmployeeStatus::Active) {}
+
+void Employee::updateProfile(const std::string& firstName, const std::string& lastName) {
+  setFirstName(firstName);
+  setLastName(lastName);
+}
+
+void Employee::updateProfile(double salary) { setSalary(salary); }
+
+void Employee::updateStatus(const std::string& status, const std::string& /*reason*/) {
+  status_ = Types::parseStatus(status);
+}
+
+Cook::Cook(std::string id, std::string fName, std::string lName, double salary, std::string certNo)
+    : Employee(std::move(id), std::move(fName), std::move(lName), salary),
+      foodSafetyCertNo_(std::move(certNo)) {}
+
+Manager::Manager(std::string id, std::string fName, std::string lName, double salary,
+                 std::string dept)
+    : Employee(std::move(id), std::move(fName), std::move(lName), salary),
+      departmentName_(std::move(dept)) {}
+
+Attendant::Attendant(std::string id, std::string fName, std::string lName, double salary,
+                     std::string area)
+    : Employee(std::move(id), std::move(fName), std::move(lName), salary),
+      workStationArea_(std::move(area)) {}
+
+Mechanic::Mechanic(std::string id, std::string fName, std::string lName, double salary,
+                   std::string toolID)
+    : Employee(std::move(id), std::move(fName), std::move(lName), salary),
+      toolSetID_(std::move(toolID)) {}
+
+void Mechanic::logOvertime(double hours, const std::string& /*reason*/) {
+  logOvertime(hours);
+}

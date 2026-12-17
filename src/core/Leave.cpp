@@ -154,3 +154,25 @@ int LeaveManager::cancelPendingForEmployee(const std::string& employeeId) {
   if (cancelled > 0) save();
   return cancelled;
 }
+
+
+// ---------------- UML Alignment Additions ----------------
+LeaveRequest::LeaveRequest(std::string id, std::string type, std::string start, std::string end)
+    : id_(std::move(id)),
+      type_(Types::parseLeaveType(type)),
+      startDate_(std::move(start)),
+      endDate_(std::move(end)),
+      status_(LeaveStatus::Pending) {}
+
+bool LeaveRequest::submitRequest() {
+  status_ = LeaveStatus::Pending;
+  return !id_.empty() && !startDate_.empty() && !endDate_.empty();
+}
+
+void LeaveRequest::updateApprovalStatus(const std::string& status) {
+  status_ = Types::parseLeaveStatus(status);
+}
+
+int LeaveRequest::deductLeaveBalance(int currentBal) const {
+  return currentBal - getDays();
+}

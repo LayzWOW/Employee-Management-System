@@ -115,3 +115,38 @@ std::vector<std::string> StaffingReport::toCSVRows() const {
                  std::to_string(getHeadcountByShift(ShiftType::Afternoon)) + "," + std::to_string(getHeadcount()));
   return rows;
 }
+
+
+// ---------------- ReportGenerator ----------------
+ReportGenerator::ReportGenerator(std::string repID, std::string type)
+    : reportID_(std::move(repID)), reportType_(std::move(type)), exportFormat_("CSV") {}
+
+std::string ReportGenerator::generateAccountingReport(
+    const std::vector<Employee*>& employees) const {
+  return generateAccountingReport(employees, "");
+}
+
+std::string ReportGenerator::generateAccountingReport(
+    const std::vector<Employee*>& employees, const std::string& shiftFilter) const {
+  std::ostringstream oss;
+  double total = 0.0;
+  for (const auto* e : employees) {
+    if (!e || !e->isActive()) continue;
+    if (!shiftFilter.empty() && Types::toString(e->getDefaultShift()) != shiftFilter) continue;
+    total += e->calculatePay();
+  }
+  oss << "Accounting Report (" << reportID_ << "): Total Payroll = " << std::fixed
+      << std::setprecision(2) << total;
+  return oss.str();
+}
+
+std::string ReportGenerator::generateStaffingReport(
+    const std::vector<Employee*>& employees) const {
+  int activeCount = 0;
+  for (const auto* e : employees) {
+    if (e && e->isActive()) ++activeCount;
+  }
+  return "Staffing Report (" + reportID_ + "): Active Headcount = " + std::to_string(activeCount);
+}
+
+void ReportGenerator::exportReport(const std::string& format) { exportFormat_ = format; }
