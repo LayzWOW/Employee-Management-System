@@ -19,3 +19,6 @@
 | LeaveRequest, LeaveManager, AttendanceRecord, AttendanceManager | TODO | Yes, see row 1 |
 | Screen classes and App | TODO | Yes, see row 1 |
 | Department, PerformanceManager, AuditLogger, PerformanceScreen | TODO | Yes, see rows 2–3 |
+
+The prompt wasn't much because Google Gemini Antigravity was so advance that context given was only a couple of words, images (Class Diagram) and documentation reading (for code structure alignment)
+- Daryl Harry Bennet, developer
