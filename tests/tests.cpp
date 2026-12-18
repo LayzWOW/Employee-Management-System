@@ -2,12 +2,11 @@
  * Test driver (no UI): exercises every core class and prints PASS/FAIL
  * Run with:  ./build/ems_tests
  * Test cases are numbered so they can be copied into the report.
+ * Created by Daryl, Izza, Antigravity
  *****************************************************************/
 #include <filesystem>
-#include <functional>
 #include <iostream>
 #include <memory>
-#include <stdexcept>
 
 #include "core/Attendance.h"
 #include "core/AuditLog.h"
@@ -288,10 +287,14 @@ int main() {
     AuthManager secAuth(dir + "/sec_users.json");
     secAuth.seedDefaults();
     std::string regErr;
-    bool weakRejected = !secAuth.registerUser("bob", "short", UserRole::Staff, "", &regErr);
-    bool strongOk = secAuth.registerUser("bob", "SecurePass1", UserRole::Staff, "", &regErr);
-    bool hashStored = secAuth.describeUsers().back().find("sha256$") != std::string::npos;
-    for (int i = 0; i < 5; ++i) secAuth.login("bob", "WrongPass1");
+    bool weakRejected =
+        !secAuth.registerUser("bob", "short", UserRole::Staff, "", &regErr);
+    bool strongOk = secAuth.registerUser("bob", "SecurePass1", UserRole::Staff,
+                                         "", &regErr);
+    bool hashStored =
+        secAuth.describeUsers().back().find("sha256$") != std::string::npos;
+    for (int i = 0; i < 5; ++i)
+        secAuth.login("bob", "WrongPass1");
     int lockSecs = 0;
     bool lockedOut = secAuth.isLockedOut("bob", &lockSecs) && lockSecs > 0;
     check("TC-57", "Auth hashing, password policy, and lockout",
@@ -308,13 +311,17 @@ int main() {
 
     // TC-59: Cascading cleanup on termination
     EmployeeManager termEmpMgr(dir + "/term_emp.csv");
-    auto& termCook = termEmpMgr.addEmployee("Gordon", "Ramsay", 3500, EmployeeRole::Cook, ShiftType::Morning, "2027-01-01");
+    auto &termCook =
+        termEmpMgr.addEmployee("Gordon", "Ramsay", 3500, EmployeeRole::Cook,
+                               ShiftType::Morning, "2027-01-01");
     LeaveManager termLeave(termEmpMgr, dir + "/term_leave.csv");
-    termLeave.submitRequest(termCook.getId(), LeaveType::Annual, "2026-12-20", "2026-12-21");
+    termLeave.submitRequest(termCook.getId(), LeaveType::Annual, "2026-12-20",
+                            "2026-12-21");
     Roster termRoster(termEmpMgr, dir + "/term_roster.csv");
     termRoster.assignShift(termCook.getId(), "2026-12-25", ShiftType::Morning);
     int cancelledLeaves = termLeave.cancelPendingForEmployee(termCook.getId());
-    int removedShifts = termRoster.removeFutureAssignmentsForEmployee(termCook.getId(), "2026-12-20");
+    int removedShifts = termRoster.removeFutureAssignmentsForEmployee(
+        termCook.getId(), "2026-12-20");
     check("TC-59", "Cascading cleanup cancels pending leaves and future shifts",
           cancelledLeaves == 1 && removedShifts == 1);
 
