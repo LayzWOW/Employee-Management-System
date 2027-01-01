@@ -41,15 +41,14 @@ Component MenuScreen::build() {
     opt.on_enter = [this] { select(); };
     opt.entries_option.transform = [this](const EntryState& state) {
         const auto& pal = app_.settings().palette();
-        bool highlighted = state.focused || state.active;
+        bool highlighted = state.focused;
         std::string numPrefix = std::to_string(state.index + 1) + ". ";
-        auto prefix = text(highlighted ? "▸ " : "  ") | color(pal.accent);
-        auto num = text(numPrefix) | (highlighted ? color(pal.accent) : dim);
+        auto num = text(numPrefix) | (highlighted ? color(pal.accent) | bold : dim);
         auto lbl = text(state.label);
         if (highlighted) {
-            return hbox({prefix, num, lbl | bold | color(pal.accent)});
+            return hbox({text("  "), num, lbl | bold | color(pal.accent)});
         }
-        return hbox({prefix, num, lbl});
+        return hbox({text("  "), num, lbl});
     };
     auto menu = Menu(&entries_, &selected_, opt);
     auto clickableMenu = CatchEvent(menu, [this, menu](Event e) {

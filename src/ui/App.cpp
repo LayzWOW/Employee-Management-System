@@ -83,8 +83,6 @@ int App::run() {
             ftxui::text(" Enter: Activate ") | ftxui::dim,
             ftxui::text("|") | ftxui::dim,
             ftxui::text(" ?: Help ") | ftxui::dim,
-            ftxui::filler(),
-            ftxui::text(" Hover/Click Enabled ") | ftxui::dim,
         });
         auto doc = ftxui::vbox({
             header,

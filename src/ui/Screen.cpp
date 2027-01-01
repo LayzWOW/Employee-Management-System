@@ -70,8 +70,7 @@ ftxui::ButtonOption Screen::btnOption(BtnVariant variant) {
 
     auto pill = label | ftxui::center | ftxui::size(ftxui::WIDTH, ftxui::GREATER_THAN, 14);
     if (active) {
-      return ftxui::hbox({ftxui::text("▸ "), pill}) |
-             ftxui::bold | ftxui::bgcolor(accent) | ftxui::color(ftxui::Color::Black);
+      return pill | ftxui::bold | ftxui::bgcolor(accent) | ftxui::color(ftxui::Color::Black);
     }
     return pill | ftxui::bgcolor(ftxui::Color::GrayDark) | ftxui::color(accent);
   };
