@@ -24,9 +24,16 @@ void Screen::clearMessage() {
 
 ftxui::Element Screen::messageElement() const {
     if (message_.empty()) return ftxui::text(" ");
+    const auto& pal = app_.settings().palette();
+    std::string prefix = ok_ ? "✓ " : "✗ ";
     ftxui::Elements lines;
-    for (const auto& line : Util::split(message_, '\n')) lines.push_back(ftxui::text(line));
-    return ftxui::vbox(std::move(lines)) | ftxui::color(ok_ ? ftxui::Color::Green : ftxui::Color::Red);
+    auto splitLines = Util::split(message_, '\n');
+    for (size_t i = 0; i < splitLines.size(); ++i) {
+        lines.push_back(ftxui::text((i == 0 ? prefix : "  ") + splitLines[i]));
+    }
+    return ftxui::vbox(std::move(lines)) |
+           ftxui::color(ok_ ? pal.success : pal.error) |
+           ftxui::borderLight;
 }
 
 bool Screen::requireManager() {
@@ -48,8 +55,9 @@ ftxui::ButtonOption Screen::btnOption(BtnVariant variant) {
   ftxui::ButtonOption opt;
   opt.transform = [variant](const ftxui::EntryState& s) {
     auto label = ftxui::text(" " + s.label + " ");
+    bool active = s.focused || s.active;
     if (variant == BtnVariant::Compact) {
-      if (s.focused || s.active) {
+      if (active) {
         return label | ftxui::bold | ftxui::bgcolor(ftxui::Color::White) |
                ftxui::color(ftxui::Color::Black);
       }
@@ -61,8 +69,9 @@ ftxui::ButtonOption Screen::btnOption(BtnVariant variant) {
     else if (variant == BtnVariant::Danger) accent = ftxui::Color::Red;
 
     auto pill = label | ftxui::center | ftxui::size(ftxui::WIDTH, ftxui::GREATER_THAN, 14);
-    if (s.focused || s.active) {
-      return pill | ftxui::bold | ftxui::bgcolor(accent) | ftxui::color(ftxui::Color::Black);
+    if (active) {
+      return ftxui::hbox({ftxui::text("▸ "), pill}) |
+             ftxui::bold | ftxui::bgcolor(accent) | ftxui::color(ftxui::Color::Black);
     }
     return pill | ftxui::bgcolor(ftxui::Color::GrayDark) | ftxui::color(accent);
   };

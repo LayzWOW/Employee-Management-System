@@ -59,6 +59,22 @@ int App::run() {
     auto root = ftxui::Container::Tab(pages, &page_);
     auto themed = ftxui::Renderer(root, [this, root] {
         const auto &pal = settings_.palette();
+        const User *u = auth_.getCurrentUser();
+        std::string screenName =
+            (page_ >= 0 && static_cast<size_t>(page_) < screens_.size())
+                ? screens_[static_cast<size_t>(page_)]->getName()
+                : "";
+        std::string userInfo =
+            u ? u->getUsername() + " [" + Types::toString(u->getRole()) + "]" : "Guest";
+
+        auto header = ftxui::hbox({
+            ftxui::text(" EMS ") | ftxui::bold | ftxui::color(pal.accent),
+            ftxui::text("› " + screenName) | ftxui::dim,
+            ftxui::filler(),
+            ftxui::text(userInfo + " ") | ftxui::color(pal.accent),
+            ftxui::text("| " + Util::today() + " ") | ftxui::dim,
+        });
+
         auto footer = ftxui::hbox({
             ftxui::text(" Esc: Menu ") | ftxui::dim,
             ftxui::text("|") | ftxui::dim,
@@ -67,24 +83,32 @@ int App::run() {
             ftxui::text(" Enter: Activate ") | ftxui::dim,
             ftxui::text("|") | ftxui::dim,
             ftxui::text(" ?: Help ") | ftxui::dim,
+            ftxui::filler(),
+            ftxui::text(" Hover/Click Enabled ") | ftxui::dim,
         });
         auto doc = ftxui::vbox({
+            header,
+            ftxui::separator(),
             root->Render() | ftxui::flex,
             ftxui::separator(),
             footer,
         });
         if (showHelp_) {
+            auto modalBg = pal.hasCustomBg ? pal.bg : ftxui::Color::Black;
+            auto modalFg = pal.hasCustomBg ? pal.fg : ftxui::Color::White;
             auto helpBox = ftxui::vbox({
-                ftxui::text("Keyboard Shortcuts & Help") | ftxui::bold | ftxui::center,
+                ftxui::text("Keyboard Shortcuts & Help") | ftxui::bold | ftxui::color(pal.accent) | ftxui::center,
                 ftxui::separator(),
                 ftxui::text("  Esc        : Return to Main Menu (or close modal)"),
                 ftxui::text("  Tab / S-Tab: Move between inputs & buttons"),
                 ftxui::text("  Arrow Keys : Navigate lists & menus"),
+                ftxui::text("  1-9 (Menu) : Jump directly to a menu item"),
+                ftxui::text("  Mouse      : Hover highlights & click to activate"),
                 ftxui::text("  Enter      : Activate focused button / submit"),
                 ftxui::text("  ? or F1    : Toggle this help overlay"),
                 ftxui::separator(),
                 ftxui::text("Press Esc, ?, or F1 to close") | ftxui::dim | ftxui::center,
-            }) | ftxui::border | ftxui::bgcolor(ftxui::Color::Black) | ftxui::color(ftxui::Color::White);
+            }) | ftxui::border | ftxui::bgcolor(modalBg) | ftxui::color(modalFg);
             doc = ftxui::dbox({doc, ftxui::center(helpBox)});
         }
         if (pal.hasCustomBg) {

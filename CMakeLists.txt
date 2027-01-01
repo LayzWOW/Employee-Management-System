@@ -10,7 +10,22 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 add_subdirectory(libs/ftxui)
 
 # ---- core library: all OO classes, no UI dependency ----
-file(GLOB CORE_SOURCES src/core/*.cpp)
+set(CORE_SOURCES
+    src/core/Attendance.cpp
+    src/core/AuditLog.cpp
+    src/core/Auth.cpp
+    src/core/Department.cpp
+    src/core/Employee.cpp
+    src/core/EmployeeManager.cpp
+    src/core/Leave.cpp
+    src/core/Performance.cpp
+    src/core/Report.cpp
+    src/core/Roster.cpp
+    src/core/Settings.cpp
+    src/core/Shift.cpp
+    src/core/Types.cpp
+    src/core/Util.cpp
+)
 add_library(ems_core STATIC ${CORE_SOURCES})
 target_include_directories(ems_core PUBLIC include)
 target_link_libraries(ems_core PUBLIC ftxui::screen)
@@ -21,7 +36,18 @@ else()
 endif()
 
 # ---- terminal application ----
-file(GLOB UI_SOURCES src/ui/*.cpp)
+set(UI_SOURCES
+    src/ui/App.cpp
+    src/ui/EmployeeScreen.cpp
+    src/ui/LeaveScreen.cpp
+    src/ui/LoginScreen.cpp
+    src/ui/MenuScreen.cpp
+    src/ui/PerformanceScreen.cpp
+    src/ui/ReportScreen.cpp
+    src/ui/Screen.cpp
+    src/ui/SettingsScreen.cpp
+    src/ui/ShiftScreen.cpp
+)
 add_executable(ems src/main.cpp ${UI_SOURCES})
 target_link_libraries(ems PRIVATE ems_core ftxui::component ftxui::dom ftxui::screen)
 
